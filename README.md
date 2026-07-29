@@ -118,16 +118,32 @@ Verify the network link between your local environment and the AWS RDS instance:
 ```bash
 python database_connector.py
 ```
-Expected Terminal Output:Plaintext🔄 Testing connection to AWS RDS PostgreSQL...
+Expected Terminal Output:
+```Plaintext🔄 Testing connection to AWS RDS PostgreSQL...
 ⚡ SUCCESS: Connected to AWS RDS PostgreSQL successfully!
 🔒 Connection closed safely.
-2. Run Database Schema ProvisioningExecute the DDL script to construct the transactions table in AWS:Bashpython database_schema.py
-Expected Terminal Output:Plaintext🔄 Connecting to Cloud-Vault AWS RDS Engine...
+```
+### 2. Run Database Schema Provisioning
+Execute the DDL script to construct the transactions table in AWS:
+```Bash
+python database_schema.py
+```
+Expected Terminal Output:
+```Plaintext
+🔄 Connecting to Cloud-Vault AWS RDS Engine...
 ⚡ Executing Schema DDL: Creating 'transactions' table...
-
 ✨ SUCCESS! Relational table 'transactions' provisioned successfully!
 🔒 Connection safely closed.
-🚨 Troubleshooting Common Connection FailuresIf execution fails, verify the following configuration checkpoints:Error / SymptomLikely CauseSolutionpsycopg2.OperationalError: timeout expiredSecurity Group Firewall blocking Port 5432Go to AWS EC2 Security Groups → Edit Inbound Rules → Set Port 5432 source to My IP.FATAL: password authentication failedWrong credentials in .envDouble-check DB_USER and DB_PASSWORD in your local .env file.could not translate host nameInvalid RDS Endpoint stringVerify DB_HOST in .env matches your AWS RDS Endpoint URL without https:// prefixes.
+```
+### 🚨 Troubleshooting Common Connection Failures
+If execution fails, verify the following configuration checkpoints:
+
+| Error / Symptom | Likely Cause | Solution |
+| :--- | :--- | :--- |
+| `psycopg2.OperationalError: timeout expired` | Security Group Firewall blocking Port 5432 | Go to AWS EC2 Security Groups → Edit Inbound Rules → Set Port 5432 source to **My IP**. |
+| `FATAL: password authentication failed` | Wrong credentials in `.env` | Double-check `DB_USER` and `DB_PASSWORD` in your local `.env` file. |
+| `could not translate host name` | Invalid RDS Endpoint string | Verify `DB_HOST` in `.env` matches your AWS RDS Endpoint URL without `https://` prefixes. |
+
 ## 📈 Project Progress & Roadmap
 - [x] Provision high-performance AWS RDS GP3 Engine.
 
