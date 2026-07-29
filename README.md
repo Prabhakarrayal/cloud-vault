@@ -106,6 +106,28 @@ python database_connector.py
 ```Bash
 python database_schema.py
 ```
+---
+
+## 🧪 Execution & Output Verification
+
+Follow this exact sequence to run the pipeline scripts and verify cloud database synchronization.
+
+### 1. Run Connection Health Check
+Verify the network link between your local environment and the AWS RDS instance:
+
+```bash
+python database_connector.py
+```
+Expected Terminal Output:Plaintext🔄 Testing connection to AWS RDS PostgreSQL...
+⚡ SUCCESS: Connected to AWS RDS PostgreSQL successfully!
+🔒 Connection closed safely.
+2. Run Database Schema ProvisioningExecute the DDL script to construct the transactions table in AWS:Bashpython database_schema.py
+Expected Terminal Output:Plaintext🔄 Connecting to Cloud-Vault AWS RDS Engine...
+⚡ Executing Schema DDL: Creating 'transactions' table...
+
+✨ SUCCESS! Relational table 'transactions' provisioned successfully!
+🔒 Connection safely closed.
+🚨 Troubleshooting Common Connection FailuresIf execution fails, verify the following configuration checkpoints:Error / SymptomLikely CauseSolutionpsycopg2.OperationalError: timeout expiredSecurity Group Firewall blocking Port 5432Go to AWS EC2 Security Groups → Edit Inbound Rules → Set Port 5432 source to My IP.FATAL: password authentication failedWrong credentials in .envDouble-check DB_USER and DB_PASSWORD in your local .env file.could not translate host nameInvalid RDS Endpoint stringVerify DB_HOST in .env matches your AWS RDS Endpoint URL without https:// prefixes.
 ## 📈 Project Progress & Roadmap
 - [x] Provision high-performance AWS RDS GP3 Engine.
 
